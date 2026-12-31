@@ -9,6 +9,11 @@ All notable changes to this project are recorded here.
 - `README.zh-CN.md`: full Simplified Chinese README.
 - Language switcher at the top of `README.md` and `README.zh-CN.md`.
 - `scripts/install.py`: `README.zh-CN.md` is now copied to target clients together with the English README.
+- `references/official-channels.md`: per-tracker ledger of official channel URLs (Weibo mirror `https://www.sina.cn/media/<uid>` works without login) so Wave 1 opens account timelines instead of searching for them.
+
+### Changed
+
+- `workflows/collect-information.md`, `references/source-discovery.md`, `references/hard-rules.md`, `workflows/generate-report.md`: hard rule to fetch official-account timelines directly in every update and log in-window official posts even without media coverage; date-locked keyword queries are no longer an acceptable substitute.
 
 ## [0.1.0] — 2026-12-31
 
