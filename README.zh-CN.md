@@ -20,7 +20,7 @@ china-game-tracker/
 ├── CONTRIBUTING.md           如何报告问题与提交改动
 ├── SECURITY.md               如何私下报告安全问题
 ├── CHANGELOG.md              版本记录
-├── references/     (15)      硬规则、输出契约、指令词表、专名台账、领域规则
+├── references/     (16)      硬规则、输出契约、指令词表、专名台账、官方渠道台账、领域规则
 ├── workflows/      (11)      创建 / 管理 / 发现 / 追踪 / 采集 / 核验 / 报告 / 研究
 ├── schemas/        (4)       JSON Schema：tracker / entity / event / source
 ├── templates/      (6)       报告模板

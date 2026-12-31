@@ -20,7 +20,7 @@ china-game-tracker/
 ├── CONTRIBUTING.md           How to report bugs and propose changes
 ├── SECURITY.md               How to report a security issue
 ├── CHANGELOG.md              Version history
-├── references/     (15)      Hard rules, output contract, vocabulary, proper-noun ledger, domain rules
+├── references/     (16)      Hard rules, output contract, vocabulary, proper-noun ledger, official-channel ledger, domain rules
 ├── workflows/      (11)      Create / manage / discover / track / collect / verify / report / research
 ├── schemas/        (4)       JSON Schema: tracker / entity / event / source
 ├── templates/      (6)       Report templates
