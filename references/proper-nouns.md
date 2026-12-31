@@ -139,6 +139,12 @@
 | 幸存者笔记 | *Xingcunzhe Biji*（no official English title） | 背后工作室 2026 年 9 月上线 Steam 的 AI 互动影游，36氪 2026-12-30 融资首发报道 |
 | 星绘友晴天 | **Planet Party Time** | Steam App 3384570 官方英文标题；网易雷火 Thunderfire Universe X Studio 研发、NetEase Games 发行；2026-12-31 移动端上线 |
 | 妙音虚拟社交世界 | *Miaoyin Xuni Shejiao Shijie*（no official English title） | Steam App 5784250 仅中文标题，香港妙音数字科技有限公司发行，2026-12-31 发售 |
+| 绝区零 | **Zenless Zone Zero** | 米哈游自研动作游戏，官方英文账号 @ZZZ_EN；2026-12-30 3.5 版本「在我们的时代里」前瞻（版本英文副标题未核实，勿自译） |
+| 喵呜岛 | *Miaowu Dao*（no official English title） | 喵吉托工作室（*Miaojituo Studio*，no official English name）开发，TapTap App 786999，2026-12-31 上线 |
+| 桌面洞天 | *Zhuomian Dongtian*（no official English title） | Steam App 5389470，N Studio，2026-12-31 发售 |
+| 赌石模拟器之翠石斋 | *Dushi Moniqi Zhi Cuishizhai*（no official English title） | Steam App 5583560，zhanghaicheng，2026-12-31 发售 |
+| 你行你上 | *Ni Xing Ni Shang*（no official English title） | Steam App 5783730，ttmzhou 开发 / TOMGRE 发行，2026-12-31 发售 |
+| HoYoArc（前身 AGC平台） | **HoYoArc** | 米哈游 AI 创作平台，2026 年底由「AGC平台」更名，内测中；名称本身为英文，勿改写为 HoYo Arc |
 
 > 注：《吉时已到》已核实官方英文名为 **Lucky Day**（官方站点 luckyday.aurogon.com；上海烛龙 2026-10-30 注册商标“烛龙 LUCKY DAY”）。此前误译 Lucky Hour、误用拼音 Ji Shi Yi Dao，均作废。
 

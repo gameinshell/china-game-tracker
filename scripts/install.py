@@ -36,7 +36,7 @@ if hasattr(sys.stdout, "reconfigure"):
 SKILL_NAME = "china-game-tracker"
 SOURCE = Path(__file__).resolve().parent.parent
 COPY_DIRS = ["references", "workflows", "scripts", "schemas", "templates", "examples"]
-COPY_FILES = ["SKILL.md", "README.md", "SCHEDULING.md"]
+COPY_FILES = ["SKILL.md", "README.md", "README.zh-CN.md", "SCHEDULING.md"]
 EXCLUDE_DIRS = {"__pycache__", ".git", ".pytest_cache"}
 EXCLUDE_SUFFIX = {".pyc", ".pyo"}
 

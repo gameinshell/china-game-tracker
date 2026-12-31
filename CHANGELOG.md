@@ -2,6 +2,14 @@
 
 All notable changes to this project are recorded here.
 
+## [Unreleased]
+
+### Added
+
+- `README.zh-CN.md`: full Simplified Chinese README.
+- Language switcher at the top of `README.md` and `README.zh-CN.md`.
+- `scripts/install.py`: `README.zh-CN.md` is now copied to target clients together with the English README.
+
 ## [0.1.0] — 2026-12-31
 
 ### Added

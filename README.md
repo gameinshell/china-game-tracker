@@ -1,5 +1,7 @@
 # China Game Tracker
 
+**English** | [简体中文](README.zh-CN.md)
+
 A portable Agent Skill for tracking Chinese game studios, games, and industry developments with a verifiable, cumulative SQLite intelligence database. Works with **WorkBuddy, Claude Code, Codex CLI**, and other clients following the Agent Skills specification. English and Chinese commands are both supported.
 
 [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
@@ -12,7 +14,8 @@ Independent of `china-game-daily` (whole-industry daily news digest). Never call
 china-game-tracker/
 ├── SKILL.md                  Entry point: routing, language policy, reading order, capability boundary
 ├── SCHEDULING.md             External scheduling and cron/RRULE setup
-├── README.md                 This file
+├── README.md                 English README (this file)
+├── README.zh-CN.md           Chinese README
 ├── LICENSE                   MIT License
 ├── CONTRIBUTING.md           How to report bugs and propose changes
 ├── SECURITY.md               How to report a security issue
