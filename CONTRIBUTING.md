@@ -4,7 +4,7 @@ Thanks for considering a contribution. This repository is a documentation-plus-s
 
 ## Before you start
 
-- Use **Python 3.9+** (3.11 recommended). Only the standard library is required.
+- Use **Python 3.10+** (3.12 recommended). Only the standard library is required.
 - Keep the repository directory name `china-game-tracker`; `scripts/check_skill.py` compares it against the `name` field in `SKILL.md`.
 - Never commit `data/` contents: your `tracker.db` is personal tracking state, not part of the project. `.gitignore` already excludes it.
 - Do not open issues or pull requests containing real personal data, private API keys, or large copied blocks of copyrighted articles. Link to the original source instead.

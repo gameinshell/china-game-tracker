@@ -147,7 +147,7 @@ The repository ships **rules, templates, workflows, and scripts only**. The `dat
 
 ## Contributing
 
-Issues and pull requests are welcome. See `CONTRIBUTING.md` for the ground rules (single data layer, no platform-bound tool names, bilingual output contract, proper-noun verification) and the local checks. Run `python scripts/check_skill.py` before opening a PR; CI runs the same check on Python 3.9, 3.11, and 3.12.
+Issues and pull requests are welcome. See `CONTRIBUTING.md` for the ground rules (single data layer, no platform-bound tool names, bilingual output contract, proper-noun verification) and the local checks. Run `python scripts/check_skill.py` before opening a PR; CI runs the same check on Python 3.10, 3.11, and 3.12.
 
 Security issues: see `SECURITY.md` for private reporting.
 
