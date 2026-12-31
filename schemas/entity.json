@@ -1,0 +1,59 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.china-game-tracker.invalid/entity.json",
+  "title": "Entity",
+  "description": "产业实体档案。持久化存储，跨任务复用，持续更新而非每次重搜。来源：规格书 5.1、5.2、9.2。",
+  "type": "object",
+  "required": ["entity_id", "entity_type", "canonical_name", "aliases", "verification_status", "first_seen_at", "last_updated_at"],
+  "additionalProperties": false,
+  "properties": {
+    "entity_id": {
+      "type": "string",
+      "pattern": "^entity_[0-9]{3,}$",
+      "description": "实体唯一 ID，由数据层生成。"
+    },
+    "entity_type": {
+      "type": "string",
+      "enum": ["company", "studio", "game", "publisher", "investor", "person", "platform", "event", "organization", "account"],
+      "description": "实体类型。company 与 studio 区分，不可仅凭名称相似合并。account 指具体社媒账号，须用 relationship 标明 speaks_for（代表谁）与 operated_by（谁运营）。"
+    },
+    "canonical_name": { "type": "string", "minLength": 1, "description": "规范名称，优先官方英文名。" },
+    "aliases": {
+      "type": "array",
+      "items": { "type": "string" },
+      "description": "别名映射：中文名、英文名、历史名称、常用简称。例 Game Science = 游戏科学。"
+    },
+    "description": { "type": "string" },
+    "official_website": { "type": "string", "format": "uri", "description": "官网地址，未知时留空，不得猜测。" },
+    "location": { "type": "string", "description": "所在地。" },
+    "related_entities": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "required": ["entity_id", "relation", "evidence_source"],
+        "additionalProperties": false,
+        "properties": {
+          "entity_id": { "type": "string", "description": "关联的 entity_id。" },
+          "relation": {
+            "type": "string",
+            "enum": ["owns", "founded_by", "invested_in", "acquired", "develops", "publishes", "partnered_with", "employs", "operates_on"],
+            "description": "关系类型，详见规格书 5.3。"
+          },
+          "evidence_source": { "type": "string", "description": "证据来源 source_id；未经证实的关系标记为候选，不得写成已确认。" },
+          "candidate": { "type": "boolean", "default": true, "description": "true=候选关系，待核验；false=已证实关系。" }
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string", "description": "支撑该档案的 source_id。" }
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["verified", "unverified", "disputed"],
+      "description": "实体核验状态。"
+    },
+    "first_seen_at": { "type": "string", "format": "date-time" },
+    "last_updated_at": { "type": "string", "format": "date-time" }
+  }
+}

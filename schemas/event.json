@@ -1,0 +1,51 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.china-game-tracker.invalid/event.json",
+  "title": "Event",
+  "description": "追踪到的产业事件。同一事件只保留一条，媒体转载不得生成多条。来源：规格书 5.4、5.5、9.3、12。",
+  "type": "object",
+  "required": ["event_id", "event_type", "title", "description", "related_entities", "event_date", "published_at", "discovered_at", "sources", "verification_status", "importance"],
+  "additionalProperties": false,
+  "properties": {
+    "event_id": {
+      "type": "string",
+      "pattern": "^event_[0-9]{3,}$",
+      "description": "事件唯一 ID，由数据层生成。"
+    },
+    "event_type": {
+      "type": "string",
+      "enum": ["new", "update", "expansion", "partnership", "investment", "personnel", "market", "risk", "closure", "game_announcement", "game_release", "demo", "event_showcase"],
+      "description": "变化类型，详见规格书 5.4。game_announcement 等为细分扩展。"
+    },
+    "title": { "type": "string", "minLength": 1, "description": "事件标题。" },
+    "description": { "type": "string", "description": "事件描述，只写已发生事实；预测性表述须标明。" },
+    "related_entities": {
+      "type": "array",
+      "items": { "type": "string", "description": "关联 entity_id。" }
+    },
+    "event_date": { "type": "string", "format": "date-time", "description": "事件发生时间，与发布时间分开记录。" },
+    "published_at": { "type": "string", "format": "date-time", "description": "来源发布时间。" },
+    "discovered_at": { "type": "string", "format": "date-time", "description": "AI 发现时间。" },
+    "sources": {
+      "type": "array",
+      "items": { "type": "string", "description": "source_id 数组，重要事件须多源核验。" },
+      "minItems": 1
+    },
+    "verification_status": {
+      "type": "string",
+      "enum": ["confirmed", "corroborated", "unverified", "disputed", "rejected"],
+      "description": "核验状态。不得将 unverified 写成 confirmed。"
+    },
+    "importance": {
+      "type": "string",
+      "enum": ["critical", "high", "medium", "low"],
+      "description": "重要性按事件影响评估，不按浏览量。"
+    },
+    "dedup_key": {
+      "type": "string",
+      "description": "事件去重指纹：主体实体 + 事件类型 + 事件日期 + 内容相似度摘要，用于识别重复报道。"
+    },
+    "historical_comparison": { "type": "string", "description": "与历史记录相比的变化，仅列新增与变化项。" },
+    "analysis": { "type": "string", "description": "影响分析，须与事实分开表述。" }
+  }
+}

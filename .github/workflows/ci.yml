@@ -1,0 +1,32 @@
+name: check-skill
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  self-check:
+    runs-on: ubuntu-latest
+    strategy:
+      fail-fast: false
+      matrix:
+        python-version: ["3.9", "3.11", "3.12"]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: ${{ matrix.python-version }}
+      - name: Run skill self-check
+        run: python scripts/check_skill.py
+      - name: Verify data directory was not committed
+        run: |
+          if git ls-files data | grep -Ev '^data/\.gitkeep$' | grep -q .; then
+            echo "data/ files are tracked; only .gitkeep may be committed"
+            git ls-files data
+            exit 1
+          fi

@@ -1,0 +1,43 @@
+name: Bug report
+description: A script, workflow, or rule did not behave as documented
+title: "[Bug] "
+labels: ["bug"]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened
+      description: Describe the behavior and the expected behavior.
+    validations:
+      required: true
+  - type: input
+    id: command
+    attributes:
+      label: Command or request
+      placeholder: e.g. update / weekly roundup / python scripts/steam_scan.py
+    validations:
+      required: true
+  - type: dropdown
+    id: client
+    attributes:
+      label: Client
+      options:
+        - WorkBuddy
+        - Claude Code
+        - Codex CLI
+        - Other (name it below)
+    validations:
+      required: true
+  - type: textarea
+    id: output
+    attributes:
+      label: Error output or relevant excerpt
+      description: Remove any personal data from your tracker database before pasting.
+      render: text
+  - type: checkboxes
+    id: checks
+    attributes:
+      label: Checks
+      options:
+        - label: I ran `python scripts/check_skill.py` and attached the result if relevant
+        - label: I removed personal data from database dumps and logs

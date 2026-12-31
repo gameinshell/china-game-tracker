@@ -1,0 +1,48 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.china-game-tracker.invalid/source.json",
+  "title": "Source",
+  "description": "信息来源记录。同一事件的多篇转载须归入同一 independence_group，不得计为多个独立来源。来源：规格书 5.5、6.1、6.2、9.4。",
+  "type": "object",
+  "required": ["source_id", "source_name", "source_url", "source_type", "source_level", "retrieved_at", "supports_events", "independence_group"],
+  "additionalProperties": false,
+  "properties": {
+    "source_id": {
+      "type": "string",
+      "pattern": "^source_[0-9]{3,}$",
+      "description": "来源唯一 ID，由数据层生成。"
+    },
+    "source_name": { "type": "string", "minLength": 1, "description": "来源名称。" },
+    "source_url": { "type": "string", "format": "uri", "description": "原文链接。" },
+    "source_type": {
+      "type": "string",
+      "enum": ["official", "corporate_filing", "regulator", "media", "media_authoritative", "media_industry", "interview", "social", "forum", "community", "data_platform", "third_party_estimate"],
+      "description": "来源类型。"
+    },
+    "source_level": {
+      "type": "string",
+      "enum": ["S", "A", "B", "C"],
+      "description": "来源等级：S=官方/监管/企业正式披露；A=权威媒体/直接采访；B=可靠行业人士或多个独立来源；C=社媒传闻/论坛/匿名爆料，仅作线索。"
+    },
+    "publication_date": { "type": "string", "format": "date-time", "description": "发布时间，未知时留空。" },
+    "retrieved_at": { "type": "string", "format": "date-time", "description": "抓取时间。" },
+    "supports_events": {
+      "type": "array",
+      "items": { "type": "string", "description": "该来源支撑的 event_id。" }
+    },
+    "independence_group": {
+      "type": "string",
+      "description": "独立来源组标识。转载同一原始报道的来源共享同一 group，多源核验时必须跨 group 计数。"
+    },
+    "platform": {
+      "type": ["string", "null"],
+      "enum": ["steam", "psn", "xbox", "epic", "eshop", "official_web", "social", "media", "data_platform", null],
+      "description": "来源所在平台/渠道。同一游戏的 Steam 页与 PS Store 页是两个独立来源，各标各的 platform，不得合并为一个口径。见 references/platform-parity.md。"
+    },
+    "region": {
+      "type": ["string", "null"],
+      "enum": ["cn", "global", "na", "eu", "jp", "hkmo_tw", null],
+      "description": "来源覆盖的区域。分区定价、版号、分级、语言支持常因区域而异，引用时须写明区域。"
+    }
+  }
+}

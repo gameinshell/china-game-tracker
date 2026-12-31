@@ -1,0 +1,64 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "https://schemas.china-game-tracker.invalid/tracker.json",
+  "title": "Tracker",
+  "description": "单个追踪任务的配置与状态。每个任务拥有独立范围、实体、信息源、历史记录与报告。来源：规格书 9.1、3.2、4.1、4.3。",
+  "type": "object",
+  "required": ["tracker_id", "name", "mode", "status", "scope", "monitoring", "created_at", "updated_at", "last_checked_at"],
+  "additionalProperties": false,
+  "properties": {
+    "tracker_id": {
+      "type": "string",
+      "pattern": "^tracker_[0-9]{3,}$",
+      "description": "任务唯一 ID，由数据层生成，单调递增。"
+    },
+    "name": { "type": "string", "minLength": 1, "description": "追踪任务名称。" },
+    "mode": {
+      "type": "string",
+      "enum": ["studio", "game", "industry"],
+      "description": "一级追踪模式：studio=工作室，game=单一游戏，industry=产业方向。"
+    },
+    "description": { "type": "string", "description": "追踪目标说明。" },
+    "status": {
+      "type": "string",
+      "enum": ["active", "paused", "archived", "deleted"],
+      "description": "任务状态。Pause 后不得执行搜集，Resume 恢复。"
+    },
+    "scope": {
+      "type": "object",
+      "required": ["entities", "topics", "include", "exclude"],
+      "additionalProperties": false,
+      "description": "追踪范围。用户可随时 Expand / Narrow。",
+      "properties": {
+        "entities": {
+          "type": "array",
+          "items": { "type": "string", "description": "关联 entity_id。" },
+          "uniqueItems": true
+        },
+        "topics": { "type": "array", "items": { "type": "string" }, "uniqueItems": true },
+        "include": { "type": "array", "items": { "type": "string" }, "description": "纳入的关键词或条件。" },
+        "exclude": { "type": "array", "items": { "type": "string" }, "description": "排除的关键词或条件。" }
+      }
+    },
+    "monitoring": {
+      "type": "object",
+      "required": ["frequency", "priority"],
+      "additionalProperties": false,
+      "properties": {
+        "frequency": {
+          "type": "string",
+          "enum": ["daily", "weekly", "monthly", "major-event", "manual"],
+          "description": "更新频率。major-event=重大事件优先，manual=手动触发。"
+        },
+        "priority": {
+          "type": "string",
+          "enum": ["low", "normal", "high", "critical"],
+          "description": "任务重要性设置，影响报告排序。"
+        }
+      }
+    },
+    "created_at": { "type": "string", "format": "date-time", "description": "ISO 8601，内部 UTC。" },
+    "updated_at": { "type": "string", "format": "date-time" },
+    "last_checked_at": { "type": "string", "format": "date-time", "description": "上次执行搜集的时间，调度层据此判断到期。" }
+  }
+}
